@@ -8,7 +8,7 @@ let seed=71337;function rnd(){seed=(Math.imul(seed,1664525)+1013904223)>>>0;retu
 function jitter(s){return (rnd()+rnd()+rnd()-1.5)*s}
 function norm(v){let l=Math.hypot(...v);return v.map(x=>x/l)}
 function mix(a,b,t){return a.map((v,i)=>lerp(v,b[i],t))}
-const image=new Image();image.src='./logo.png';await image.decode();
+const image=new Image();image.src='./0193CA57-3463-4528-AE1F-50F2BCD64BFB.png';await image.decode();
 const off=document.createElement('canvas');off.width=1024;off.height=1024;let ctx=off.getContext('2d',{willReadFrequently:true});ctx.drawImage(image,0,0,1024,1024);
 const raw=ctx.getImageData(0,0,1024,1024).data,logoPixels=[];
 for(let y=300;y<680;y+=2)for(let x=340;x<700;x+=2){let i=(y*1024+x)*4,r=raw[i],g=raw[i+1],b=raw[i+2];if(b>r*1.22&&r<125&&g<190)logoPixels.push([x,y,g>80?1:0,[r/255,g/255,b/255]]);}
